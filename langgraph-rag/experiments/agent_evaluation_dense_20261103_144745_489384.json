@@ -1,0 +1,2495 @@
+[
+  {
+    "query_id": "rag01",
+    "group": "factual",
+    "query": "Which string method removes whitespace from both ends without removing whitespace inside the string?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_26_string_trimming"
+    ],
+    "expected_answer": "Метод str.strip() без аргумента возвращает строку без начальных и конечных пробельных символов. Пробелы внутри строки он не удаляет.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "The string method that removes whitespace from both ends of a string without removing whitespace inside the string is `strip()` [python_26_string_trimming:0, python_26_string_trimming:5].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Which string method removes whitespace from both ends without removing whitespace inside the string?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717268-yBPLvLCtCAOVZ7nDe86y",
+          "created": 1793717268,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 4.125e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.4e-06,
+            "upstream_inference_prompt_cost": 3.285e-05,
+            "upstream_inference_cost": 4.125e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-6456-7763-ae76-6463633e1ad5-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "string method remove whitespace from both ends"
+            },
+            "id": "chatcmpl-tool-ba94598e183d7dd2",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 219,
+          "output_tokens": 21,
+          "total_tokens": 240,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_26_string_trimming:13]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See str.removeprefix() for a method that will remove a single prefix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:0]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: Document ID: python_26_string_trimming\nTitle: Trimming whitespace from strings\nSource: https://docs.python.org/3.14/library/stdtypes.html#str.strip\n\n[python_26_string_trimming:5]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: If omitted or None, the chars argument defaults to removing whitespace.\nThe chars argument is not a prefix or suffix; rather, all combinations of its\nvalues are stripped.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-ba94598e183d7dd2",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "The string method that removes whitespace from both ends of a string without removing whitespace inside the string is `strip()` [python_26_string_trimming:0, python_26_string_trimming:5].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717269-bWSH5cKxoSCelk6QNRJQ",
+          "created": 1793717269,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 6.812e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.632e-05,
+            "upstream_inference_prompt_cost": 5.18e-05,
+            "upstream_inference_cost": 6.812e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-7691-752b-b22e-1e1ec9f5a317-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 518,
+          "output_tokens": 48,
+          "total_tokens": 566,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag02",
+    "group": "factual",
+    "query": "Which SciPy function provides a common interface for minimizing a multivariate scalar function with or without constraints?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_27_scipy_optimization"
+    ],
+    "expected_answer": "Для этого предназначена scipy.optimize.minimize: она предоставляет общий интерфейс к алгоритмам минимизации скалярной функции нескольких переменных, включая задачи с ограничениями.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "The SciPy function that provides a common interface for minimizing a multivariate scalar function, both with and without constraints, is `minimize` (found in `scipy.optimize`) [python_27_scipy_optimization:7].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Which SciPy function provides a common interface for minimizing a multivariate scalar function with or without constraints?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717270-RlMpSv37pjmHNYciMrmo",
+          "created": 1793717270,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 2.785e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.8e-06,
+            "upstream_inference_prompt_cost": 1.905e-05,
+            "upstream_inference_cost": 2.785e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-7be4-76cf-8814-13a0deb6d38e-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "SciPy function minimizing multivariate scalar function constraints"
+            },
+            "id": "chatcmpl-tool-bea7eb36391ab5f8",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 223,
+          "output_tokens": 22,
+          "total_tokens": 245,
+          "input_token_details": {
+            "cache_read": 160,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_27_scipy_optimization:6]\nDocument ID: python_27_scipy_optimization\nSource: retrieval-engine/data/documents/python_27_scipy_optimization.txt\nContent: Local minimization of multivariate scalar functions (minimize)\n\n[python_27_scipy_optimization:7]\nDocument ID: python_27_scipy_optimization\nSource: retrieval-engine/data/documents/python_27_scipy_optimization.txt\nContent: The minimize function provides a common interface to unconstrained\nand constrained minimization algorithms for multivariate scalar functions\n\n[python_27_scipy_optimization:8]\nDocument ID: python_27_scipy_optimization\nSource: retrieval-engine/data/documents/python_27_scipy_optimization.txt\nContent: in scipy.optimize. To demonstrate the minimization function, consider the\nproblem of minimizing the Rosenbrock function of \\(N\\) variables:",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-bea7eb36391ab5f8",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "The SciPy function that provides a common interface for minimizing a multivariate scalar function, both with and without constraints, is `minimize` (found in `scipy.optimize`) [python_27_scipy_optimization:7].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717271-8R2bzm0ErZKiy35L0TDQ",
+          "created": 1793717271,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 8.965e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.96e-05,
+            "upstream_inference_prompt_cost": 7.005e-05,
+            "upstream_inference_cost": 8.965e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-7e9c-7027-a394-534c2e2bf68c-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 467,
+          "output_tokens": 49,
+          "total_tokens": 516,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag03",
+    "group": "factual",
+    "query": "How can a Python data-holding class get an automatically generated constructor and readable representation?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_28_dataclasses"
+    ],
+    "expected_answer": "Нужно применить декоратор @dataclass и описать поля аннотациями типов. Декоратор автоматически добавляет методы, в том числе __init__ и __repr__.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "To get an automatically generated constructor (`__init__()`) and a readable representation (`__repr__()`) for a data-holding class in Python, you can use the **`@dataclass` decorator** from the `dataclasses` module [python_28_dataclasses:0].\n\n### How it Works\nThe `@dataclass` decorator automatically adds these special methods to user-defined classes based on the member variables defined using type annotations [python_28_dataclasses:0].\n\n**Example Implementation:**\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass InventoryItem:\n    \"\"\"Class for keeping track of an item in inventory.\"\"\"\n    name: str\n    unit_price: float\n    quantity_on_hand: int = 0\n\n    def total_cost(self) -> float:\n        return self.unit_price * self.quantity_on_hand\n```\n\n### Generated Features\n*   **Automatic Constructor:** The decorator generates an `__init__()` method that assigns the provided arguments to the class fields [python_28_dataclasses:0]. For the example above, it effectively creates:\n    ```python\n    def __init__(self, name: str, unit_price: float, quantity_on_hand: int = 0):\n        self.name = name\n        self.unit_price = unit_price\n        self.quantity_on_hand = quantity_on_hand\n    ```\n*   **Readable Representation:** It also generates a `__repr__()` method, providing a clean, readable string representation of the object [python_28_dataclasses:0].\n\n### Additional Options\n*   **Immutability:** You can emulate immutable objects by passing `frozen=True` to the decorator (e.g., `@dataclass(frozen=True)`), which adds `__setattr__()` and `__delattr__()` methods that raise a `FrozenInstanceError` when invoked [python_28_dataclasses:15].\n*   **Default Factories:** For fields that require a mutable default value (like a list), you can use `field(default_factory=list)` [python_28_dataclasses:0].",
+    "error": null,
+    "model_calls": 4,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "How can a Python data-holding class get an automatically generated constructor and readable representation?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717272-eROd1grBRM2Nsc5zwnBH",
+          "created": 1793717272,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.016e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.16e-06,
+            "upstream_inference_prompt_cost": 2.2e-05,
+            "upstream_inference_cost": 3.016e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-83cd-715f-b56d-95f57ec4db42-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "Python data-holding class automatically generated constructor readable representation"
+            },
+            "id": "call-6de7e005-ec35-48b7-b409-136a5d50c2b9",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 220,
+          "output_tokens": 24,
+          "total_tokens": 244,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_28_dataclasses:15]\nDocument ID: python_28_dataclasses\nSource: retrieval-engine/data/documents/python_28_dataclasses.txt\nContent: It is not possible to create truly immutable Python objects.  However,\nby passing frozen=True to the @dataclass decorator you can\nemulate immutability.  In that case, dataclasses will add\n\n[python_09_parameter_kinds:3]\nDocument ID: python_09_parameter_kinds\nSource: retrieval-engine/data/documents/python_09_parameter_kinds.txt\nContent: By default, arguments may be passed to a Python function either by position\nor explicitly by keyword. For readability and performance, it makes sense to\n\n[python_19_json:6]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: Rather than having users constantly writing and debugging code to save\ncomplicated data types to files, Python allows you to use the popular data",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-6de7e005-ec35-48b7-b409-136a5d50c2b9",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717274-2weZEaBvvL5KuQc89zk5",
+          "created": 1793717274,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 7.941e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.326e-05,
+            "upstream_inference_prompt_cost": 6.615e-05,
+            "upstream_inference_cost": 7.941e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-8a14-7034-93c5-59bca167bcb3-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "python @dataclass constructor __repr__"
+            },
+            "id": "chatcmpl-tool-a4838b3c3977bd94",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 490,
+          "output_tokens": 26,
+          "total_tokens": 516,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_28_dataclasses:0]\nDocument ID: python_28_dataclasses\nSource: retrieval-engine/data/documents/python_28_dataclasses.txt\nContent: Document ID: python_28_dataclasses\nTitle: Data classes and generated methods\nSource: https://docs.python.org/3.14/library/dataclasses.html#module-dataclasses\n\n[python_23_inheritance:21]\nDocument ID: python_23_inheritance\nSource: retrieval-engine/data/documents/python_23_inheritance.txt\nContent: 9.5.1. Multiple Inheritance\n\nPython supports a form of multiple inheritance as well.  A class definition with\nmultiple base classes looks like this:\n\n[python_28_dataclasses:3]\nDocument ID: python_28_dataclasses\nSource: retrieval-engine/data/documents/python_28_dataclasses.txt\nContent: dataclasses — Data Classes\n\nSource code: Lib/dataclasses.py",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-a4838b3c3977bd94",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717275-z7TYhuMZFFpG0YXC2BXc",
+          "created": 1793717275,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 8.332e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.82e-06,
+            "upstream_inference_prompt_cost": 7.55e-05,
+            "upstream_inference_cost": 8.332e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-8d40-7297-8dbd-a0a0e0427005-0",
+        "tool_calls": [
+          {
+            "name": "get_document",
+            "args": {
+              "document_id": "python_28_dataclasses"
+            },
+            "id": "call-854acd47-e8a9-4c13-aff2-37e7bd1b696f",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 755,
+          "output_tokens": 23,
+          "total_tokens": 778,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "Document ID: python_28_dataclasses\nSource: retrieval-engine/data/documents/python_28_dataclasses.txt\nContent: Document ID: python_28_dataclasses\nTitle: Data classes and generated methods\nSource: https://docs.python.org/3.14/library/dataclasses.html#module-dataclasses\nSource: https://docs.python.org/3.14/library/dataclasses.html#default-factory-functions\nSource: https://docs.python.org/3.14/library/dataclasses.html#frozen-instances\nLicense: PSF License Version 2; see data/SOURCE_LICENSE.txt and data/licenses/.\n\ndataclasses — Data Classes\n\nSource code: Lib/dataclasses.py\n\nThis module provides a decorator and functions for automatically\nadding generated special methods such as __init__() and\n__repr__() to user-defined classes.  It was originally described\nin PEP 557.\n\nThe member variables to use in these generated methods are defined\nusing PEP 526 type annotations.  For example, this code:\n\nfrom dataclasses import dataclass\n\n@dataclass\nclass InventoryItem:\n    \"\"\"Class for keeping track of an item in inventory.\"\"\"\n    name: str\n    unit_price: float\n    quantity_on_hand: int = 0\n\n    def total_cost(self) -> float:\n        return self.unit_price * self.quantity_on_hand\n\nwill add, among other things, a __init__() that looks like:\n\ndef __init__(self, name: str, unit_price: float, quantity_on_hand: int = 0):\n    self.name = name\n    self.unit_price = unit_price\n    self.quantity_on_hand = quantity_on_hand\n\nNote that this method is automatically added to the class: it is not\ndirectly specified in the InventoryItem definition shown above.\n\nAdded in version 3.7.\n\nDefault factory functions\n\nIf a field() specifies a default_factory, it is called with\nzero arguments when a default value for the field is needed.  For\nexample, to create a new instance of a list, use:\n\nmylist: list = field(default_factory=list)\n\nIf a field is excluded from __init__() (using init=False)\nand the field also specifies default_factory, then the default\nfactory function will always be called from the generated\n__init__() function.  This happens because there is no other\nway to give the field an initial value.\n\nFrozen instances\n\nIt is not possible to create truly immutable Python objects.  However,\nby passing frozen=True to the @dataclass decorator you can\nemulate immutability.  In that case, dataclasses will add\n__setattr__() and __delattr__() methods to the class.  These\nmethods will raise a FrozenInstanceError when invoked.\n\nThere is a tiny performance penalty when using frozen=True:\n__init__() cannot use simple assignment to initialize fields, and\nmust use object.__setattr__().\n",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-854acd47-e8a9-4c13-aff2-37e7bd1b696f",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "To get an automatically generated constructor (`__init__()`) and a readable representation (`__repr__()`) for a data-holding class in Python, you can use the **`@dataclass` decorator** from the `dataclasses` module [python_28_dataclasses:0].\n\n### How it Works\nThe `@dataclass` decorator automatically adds these special methods to user-defined classes based on the member variables defined using type annotations [python_28_dataclasses:0].\n\n**Example Implementation:**\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass InventoryItem:\n    \"\"\"Class for keeping track of an item in inventory.\"\"\"\n    name: str\n    unit_price: float\n    quantity_on_hand: int = 0\n\n    def total_cost(self) -> float:\n        return self.unit_price * self.quantity_on_hand\n```\n\n### Generated Features\n*   **Automatic Constructor:** The decorator generates an `__init__()` method that assigns the provided arguments to the class fields [python_28_dataclasses:0]. For the example above, it effectively creates:\n    ```python\n    def __init__(self, name: str, unit_price: float, quantity_on_hand: int = 0):\n        self.name = name\n        self.unit_price = unit_price\n        self.quantity_on_hand = quantity_on_hand\n    ```\n*   **Readable Representation:** It also generates a `__repr__()` method, providing a clean, readable string representation of the object [python_28_dataclasses:0].\n\n### Additional Options\n*   **Immutability:** You can emulate immutable objects by passing `frozen=True` to the decorator (e.g., `@dataclass(frozen=True)`), which adds `__setattr__()` and `__delattr__()` methods that raise a `FrozenInstanceError` when invoked [python_28_dataclasses:15].\n*   **Default Factories:** For fields that require a mutable default value (like a list), you can use `field(default_factory=list)` [python_28_dataclasses:0].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717276-Tf2TxCCsM9sj2E419yIW",
+          "created": 1793717276,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.00030702,
+          "cost_details": {
+            "upstream_inference_completions_cost": 0.00016082,
+            "upstream_inference_prompt_cost": 0.0001462,
+            "upstream_inference_cost": 0.00030702
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e1-915a-7575-8275-415f4fbdb216-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1462,
+          "output_tokens": 473,
+          "total_tokens": 1935,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag04",
+    "group": "factual",
+    "query": "What is the difference between json.dumps(x) and json.dump(x, f)?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_19_json"
+    ],
+    "expected_answer": "json.dumps(x) возвращает JSON-представление объекта в виде строки. json.dump(x, f) записывает это представление в открытый текстовый файл f.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "The difference between `json.dumps(x)` and `json.dump(x, f)` is where the resulting JSON data is sent:\n\n*   **`json.dumps(x)`**: The \"s\" in `dumps` stands for \"string.\" This function serializes a Python object into a **JSON-formatted string** and returns that string [python_19_json:7].\n*   **`json.dump(x, f)`**: This function serializes a Python object and writes it directly to a **text file** (or any file-like object `f` opened for writing) [python_19_json:12].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "What is the difference between json.dumps(x) and json.dump(x, f)?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717305-GYlWgg7qE7gJZ8LnYIq3",
+          "created": 1793717305,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 4.28e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 9.2e-06,
+            "upstream_inference_prompt_cost": 3.36e-05,
+            "upstream_inference_cost": 4.28e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-03e8-7179-9548-8bb0ce319043-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "difference between json.dumps and json.dump"
+            },
+            "id": "chatcmpl-tool-bf68b510c2a5eb94",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 224,
+          "output_tokens": 23,
+          "total_tokens": 247,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_19_json:12]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: Another variant of the dumps() function, called dump(),\nsimply serializes the object to a text file.  So if f is a\ntext file object opened for writing, we can do this:\n\njson.dump(x, f)\n\n[python_19_json:16]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: The reference for the json module contains an explanation of this.\n\n[python_19_json:7]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: interchange format called JSON (JavaScript Object Notation).  The standard module called json can take Python\ndata hierarchies, and convert them to string representations; this process is",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-bf68b510c2a5eb94",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "The difference between `json.dumps(x)` and `json.dump(x, f)` is where the resulting JSON data is sent:\n\n*   **`json.dumps(x)`**: The \"s\" in `dumps` stands for \"string.\" This function serializes a Python object into a **JSON-formatted string** and returns that string [python_19_json:7].\n*   **`json.dump(x, f)`**: This function serializes a Python object and writes it directly to a **text file** (or any file-like object `f` opened for writing) [python_19_json:12].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717307-9yxf8thXYGWAtNmL7tse",
+          "created": 1793717307,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 9.58e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 4.76e-05,
+            "upstream_inference_prompt_cost": 4.82e-05,
+            "upstream_inference_cost": 9.58e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-0bdb-71ea-b13d-ffb8710734b3-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 482,
+          "output_tokens": 140,
+          "total_tokens": 622,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag05",
+    "group": "factual",
+    "query": "What happens when next() is called again on a generator that previously yielded a value?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_24_generators"
+    ],
+    "expected_answer": "Генератор продолжает выполнение с места предыдущей остановки. Между вызовами сохраняются его локальные переменные и состояние выполнения.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "When `next()` is called on a generator that has previously yielded a value, the generator **resumes execution from where it left off** [python_24_generators:4]. Specifically, it remembers all data values and the exact point where the last `yield` statement was executed [python_24_generators:4, python_24_generators:5].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "What happens when next() is called again on a generator that previously yielded a value?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717313-lMbRagxDOKlQXrBFofv1",
+          "created": 1793717313,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 2.675e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8e-06,
+            "upstream_inference_prompt_cost": 1.875e-05,
+            "upstream_inference_cost": 2.675e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-224e-73a6-92bb-d0e4b3fd4947-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "generator next() call after yield"
+            },
+            "id": "chatcmpl-tool-956dd8d08313413d",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 221,
+          "output_tokens": 20,
+          "total_tokens": 241,
+          "input_token_details": {
+            "cache_read": 160,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_24_generators:4]\nDocument ID: python_24_generators\nSource: retrieval-engine/data/documents/python_24_generators.txt\nContent: whenever they want to return data.  Each time next() is called on it, the\ngenerator resumes where it left off (it remembers all the data values and which\n\n[python_24_generators:3]\nDocument ID: python_24_generators\nSource: retrieval-engine/data/documents/python_24_generators.txt\nContent: Generators are a simple and powerful tool for creating iterators.  They\nare written like regular functions but use the yield statement\n\n[python_24_generators:5]\nDocument ID: python_24_generators\nSource: retrieval-engine/data/documents/python_24_generators.txt\nContent: statement was last executed).  An example shows that generators can be trivially\neasy to create:",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-956dd8d08313413d",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "When `next()` is called on a generator that has previously yielded a value, the generator **resumes execution from where it left off** [python_24_generators:4]. Specifically, it remembers all data values and the exact point where the last `yield` statement was executed [python_24_generators:4, python_24_generators:5].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717314-1GfVGIzeJaKEW0xZag3f",
+          "created": 1793717314,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 7.232e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 2.652e-05,
+            "upstream_inference_prompt_cost": 4.58e-05,
+            "upstream_inference_cost": 7.232e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-263c-718e-8a5a-b9af31d70426-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 458,
+          "output_tokens": 78,
+          "total_tokens": 536,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag06",
+    "group": "factual",
+    "query": "For separate empty lists a and b, how do a.append([1, 2]) and b.extend([1, 2]) differ?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_35_append_extend"
+    ],
+    "expected_answer": "append добавляет переданный список как один элемент, поэтому a станет [[1, 2]]. extend добавляет элементы переданного iterable по отдельности, поэтому b станет [1, 2].",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "For separate empty lists `a` and `b`, the difference between `a.append([1, 2])` and `b.extend([1, 2])` is as follows:\n\n*   **`a.append([1, 2])`**: This appends the **entire object** (the list `[1, 2]`) as a single element to the end of the sequence [python_35_append_extend]. After this operation, `a` will be a nested list: `[[1, 2]]`.\n*   **`b.extend([1, 2])`**: This extends the sequence with the **contents of the iterable** [python_35_append_extend]. After this operation, `b` will be a flat list: `[1, 2]`.",
+    "error": null,
+    "model_calls": 3,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "For separate empty lists a and b, how do a.append([1, 2]) and b.extend([1, 2]) differ?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717318-UyPiO1fYOAnA5rAAByRm",
+          "created": 1793717318,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.054e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.14e-06,
+            "upstream_inference_prompt_cost": 2.34e-05,
+            "upstream_inference_cost": 3.054e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-3490-7135-8f21-c3881c0fd215-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "difference between list append and extend python"
+            },
+            "id": "call-1cb1af54-29ed-40fa-9519-3a9455ae855e",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 234,
+          "output_tokens": 21,
+          "total_tokens": 255,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_13_dictionaries:7]\nDocument ID: python_13_dictionaries\nSource: retrieval-engine/data/documents/python_13_dictionaries.txt\nContent: assignments, slice assignments, or methods like append() and\nextend().\n\n[python_35_append_extend:0]\nDocument ID: python_35_append_extend\nSource: retrieval-engine/data/documents/python_35_append_extend.txt\nContent: Document ID: python_35_append_extend\nTitle: Appending an object versus extending a mutable sequence\nSource: https://docs.python.org/3.14/library/stdtypes.html#mutable-sequence-types\n\n[python_03_lists:11]\nDocument ID: python_03_lists\nSource: retrieval-engine/data/documents/python_03_lists.txt\nContent: Simple assignment in Python never copies data. When you assign a list\nto a variable, the variable refers to the existing list.\nAny changes you make to the list through one variable will be seen",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-1cb1af54-29ed-40fa-9519-3a9455ae855e",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717320-lCae9Xxl5nZDvgLUyAub",
+          "created": 1793717320,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 7.1205e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.428e-05,
+            "upstream_inference_prompt_cost": 5.6925e-05,
+            "upstream_inference_cost": 7.1205e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-3e19-7304-8c38-0d130133befc-0",
+        "tool_calls": [
+          {
+            "name": "get_document",
+            "args": {
+              "document_id": "python_35_append_extend"
+            },
+            "id": "chatcmpl-tool-8d5465947af35297",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 507,
+          "output_tokens": 28,
+          "total_tokens": 535,
+          "input_token_details": {
+            "cache_read": 192,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "Document ID: python_35_append_extend\nSource: retrieval-engine/data/documents/python_35_append_extend.txt\nContent: Document ID: python_35_append_extend\nTitle: Appending an object versus extending a mutable sequence\nSource: https://docs.python.org/3.14/library/stdtypes.html#mutable-sequence-types\nLicense: PSF License Version 2; see data/SOURCE_LICENSE.txt and data/licenses/.\n\nMutable Sequence Types\n\nThe operations in the following table are defined on mutable sequence types.\nThe collections.abc.MutableSequence ABC is provided to make it\neasier to correctly implement these operations on custom sequence types.\n\nIn the table s is an instance of a mutable sequence type, t is any\niterable object and x is an arbitrary object that meets any type\nand value restrictions imposed by s (for example, bytearray only\naccepts integers that meet the value restriction 0 <= x <= 255).\n\nOperation | Result | Notes\n\ns[i] = x | item i of s is replaced by x\n\ndel s[i] | removes item i of s\n\ns[i:j] = t | slice of s from i to j is replaced by the contents of the iterable t\n\ndel s[i:j] | removes the elements of s[i:j] from the list (same as s[i:j] = [])\n\ns[i:j:k] = t | the elements of s[i:j:k] are replaced by those of t | (1)\n\ndel s[i:j:k] | removes the elements of s[i:j:k] from the list\n\ns += t | extends s with the contents of t (for the most part the same as s[len(s):len(s)] = t)\n\ns *= n | updates s with its contents repeated n times | (2)\n\nNotes:\n\nIf k is not equal to 1, t must have the same length as the slice it is replacing.\n\nThe value n is an integer, or an object implementing\n__index__().  Zero and negative values of n clear\nthe sequence.  Items in the sequence are not copied; they are referenced\nmultiple times, as explained for s * n under Common Sequence Operations.\n\nMutable Sequence Methods\n\nMutable sequence types also support the following methods:\n\nsequence.append(value, /)\n\nAppend value to the end of the sequence.\nThis is equivalent to writing seq[len(seq):len(seq)] = [value].\n\nsequence.clear()\n\nAdded in version 3.3.\n\nRemove all items from sequence.\nThis is equivalent to writing del sequence[:].\n\nsequence.copy()\n\nAdded in version 3.3.\n\nCreate a shallow copy of sequence.\nThis is equivalent to writing sequence[:].\n\nHint\n\nThe copy() method is not part of the\nMutableSequence ABC,\nbut most concrete mutable sequence types provide it.\n\nsequence.extend(iterable, /)\n\nExtend sequence with the contents of iterable.\nFor the most part, this is the same as writing\nseq[len(seq):len(seq)] = iterable.\n\nsequence.insert(index, value, /)\n\nInsert value into sequence at the given index.\nThis is equivalent to writing sequence[index:index] = [value].\n\nsequence.pop(index=-1, /)\n\nRetrieve the item at index and also remove it from sequence.\nBy default, the last item in sequence is removed and returned.\n\nsequence.remove(value, /)\n\nRemove the first item from sequence where sequence[i] == value.\n\nRaises ValueError if value is not found in sequence.\n\nsequence.reverse()\n\nReverse the items of sequence in place.\nThis method maintains economy of space when reversing a large sequence.\nTo remind users that it operates by side-effect, it returns None.\n",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-8d5465947af35297",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "For separate empty lists `a` and `b`, the difference between `a.append([1, 2])` and `b.extend([1, 2])` is as follows:\n\n*   **`a.append([1, 2])`**: This appends the **entire object** (the list `[1, 2]`) as a single element to the end of the sequence [python_35_append_extend]. After this operation, `a` will be a nested list: `[[1, 2]]`.\n*   **`b.extend([1, 2])`**: This extends the sequence with the **contents of the iterable** [python_35_append_extend]. After this operation, `b` will be a flat list: `[1, 2]`.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717321-o9dAKC0D9UKwsWCwBP1R",
+          "created": 1793717321,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.000275175,
+          "cost_details": {
+            "upstream_inference_completions_cost": 9.231e-05,
+            "upstream_inference_prompt_cost": 0.000182865,
+            "upstream_inference_cost": 0.000275175
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-410f-724c-be07-1ff4b8983ad0-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1383,
+          "output_tokens": 181,
+          "total_tokens": 1564,
+          "input_token_details": {
+            "cache_read": 64,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag07",
+    "group": "explanation_synthesis",
+    "query": "Why do repeated calls to a function with a list default argument share accumulated values, and how can independent lists be created both for function calls and for dataclass instances?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_07_default_arguments",
+      "python_28_dataclasses"
+    ],
+    "expected_answer": "Значение аргумента по умолчанию вычисляется один раз при определении функции, поэтому один изменяемый список используется повторно. В функции можно поставить значение None и создавать список внутри при L is None. Для поля dataclass используется field(default_factory=list): фабрика создаёт отдельный список, когда требуется значение по умолчанию.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Repeated calls to a function with a list default argument share accumulated values because **default argument values are evaluated only once**, at the point of function definition [python_07_default_arguments:12]. If the default value is a mutable object (like a list, dictionary, or most class instances), that same object is reused for every call that does not provide its own argument [python_07_default_arguments:12].\n\nTo ensure independent lists are created, use the following methods:\n\n### For Function Calls\nInstead of using an empty list as a default, use `None` as the default value and initialize the list inside the function body [python_07_default_arguments:12]:\n\n```python\ndef f(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L\n```\n\n### For Dataclass Instances\nIn a dataclass, you cannot use a mutable default directly. Instead, use the `field` function with a `default_factory` to ensure a new list is created for every new instance [python_28_dataclasses:11]:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass MyClass:\n    mylist: list = field(default_factory=list)\n```",
+    "error": null,
+    "model_calls": 3,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Why do repeated calls to a function with a list default argument share accumulated values, and how can independent lists be created both for function calls and for dataclass instances?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717324-Fev7b5jnVLKBUPa7g5rA",
+          "created": 1793717324,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 5.78e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.04e-05,
+            "upstream_inference_prompt_cost": 4.74e-05,
+            "upstream_inference_cost": 5.78e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-4e7b-72bc-a07e-cb4ffc92bd50-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "repeated calls function list default argument accumulated values independent lists dataclass"
+            },
+            "id": "chatcmpl-tool-aa0632d507b2d82c",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 237,
+          "output_tokens": 26,
+          "total_tokens": 263,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_07_default_arguments:12]\nDocument ID: python_07_default_arguments\nSource: retrieval-engine/data/documents/python_07_default_arguments.txt\nContent: instances of most classes.  For example, the following function accumulates the\narguments passed to it on subsequent calls:\n\n[python_28_dataclasses:11]\nDocument ID: python_28_dataclasses\nSource: retrieval-engine/data/documents/python_28_dataclasses.txt\nContent: mylist: list = field(default_factory=list)\n\n[python_07_default_arguments:2]\nDocument ID: python_07_default_arguments\nSource: retrieval-engine/data/documents/python_07_default_arguments.txt\nContent: 4.9.1. Default Argument Values",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-aa0632d507b2d82c",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717325-LBYC8VSEq6M66NMWVOBu",
+          "created": 1793717325,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 5.466e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.16e-06,
+            "upstream_inference_prompt_cost": 4.65e-05,
+            "upstream_inference_cost": 5.466e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-53a5-7616-9215-1ac08ff53687-0",
+        "tool_calls": [
+          {
+            "name": "get_document",
+            "args": {
+              "document_id": "python_07_default_arguments"
+            },
+            "id": "call-bafacabf-557b-4df1-8edd-6dc8978cb0c5",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 465,
+          "output_tokens": 24,
+          "total_tokens": 489,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "Document ID: python_07_default_arguments\nSource: retrieval-engine/data/documents/python_07_default_arguments.txt\nContent: Document ID: python_07_default_arguments\nSource: https://docs.python.org/3.14/tutorial/controlflow.html#default-argument-values\nCopyright: Python Software Foundation. License: PSF License Version 2.\nCode examples are additionally licensed under the Zero Clause BSD License.\n\n4.9.1. Default Argument Values\n\nThe most useful form is to specify a default value for one or more arguments.\nThis creates a function that can be called with fewer arguments than it is\ndefined to allow.  For example:\n\ndef ask_ok(prompt, retries=4, reminder='Please try again!'):\n    while True:\n        reply = input(prompt)\n        if reply in {'y', 'ye', 'yes'}:\n            return True\n        if reply in {'n', 'no', 'nop', 'nope'}:\n            return False\n        retries = retries - 1\n        if retries < 0:\n            raise ValueError('invalid user response')\n        print(reminder)\n\nThis function can be called in several ways:\n\ngiving only the mandatory argument:\nask_ok('Do you really want to quit?')\n\ngiving one of the optional arguments:\nask_ok('OK to overwrite the file?', 2)\n\nor even giving all arguments:\nask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')\n\nThis example also introduces the in keyword. This tests whether or\nnot a sequence contains a certain value.\n\nThe default values are evaluated at the point of function definition in the\ndefining scope, so that\n\ni = 5\n\ndef f(arg=i):\n    print(arg)\n\ni = 6\nf()\n\nwill print 5.\n\nImportant warning:  The default value is evaluated only once. This makes a\ndifference when the default is a mutable object such as a list, dictionary, or\ninstances of most classes.  For example, the following function accumulates the\narguments passed to it on subsequent calls:\n\ndef f(a, L=[]):\n    L.append(a)\n    return L\n\nprint(f(1))\nprint(f(2))\nprint(f(3))\n\nThis will print\n\n[1]\n[1, 2]\n[1, 2, 3]\n\nIf you don’t want the default to be shared between subsequent calls, you can\nwrite the function like this instead:\n\ndef f(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L\n",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-bafacabf-557b-4df1-8edd-6dc8978cb0c5",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Repeated calls to a function with a list default argument share accumulated values because **default argument values are evaluated only once**, at the point of function definition [python_07_default_arguments:12]. If the default value is a mutable object (like a list, dictionary, or most class instances), that same object is reused for every call that does not provide its own argument [python_07_default_arguments:12].\n\nTo ensure independent lists are created, use the following methods:\n\n### For Function Calls\nInstead of using an empty list as a default, use `None` as the default value and initialize the list inside the function body [python_07_default_arguments:12]:\n\n```python\ndef f(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L\n```\n\n### For Dataclass Instances\nIn a dataclass, you cannot use a mutable default directly. Instead, use the `field` function with a `default_factory` to ensure a new list is created for every new instance [python_28_dataclasses:11]:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass MyClass:\n    mylist: list = field(default_factory=list)\n```",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717327-r4dcVHKL9BiAxeb9eP5o",
+          "created": 1793717327,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.0002072,
+          "cost_details": {
+            "upstream_inference_completions_cost": 9.69e-05,
+            "upstream_inference_prompt_cost": 0.0001103,
+            "upstream_inference_cost": 0.0002072
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-5802-766c-8666-ad4a6a95cf3b-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1103,
+          "output_tokens": 285,
+          "total_tokens": 1388,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag08",
+    "group": "explanation_synthesis",
+    "query": "Why does changing one cell of A = [[None] * 2] * 3 affect several rows, and how can three independent rows be created?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_34_list_aliasing_copying"
+    ],
+    "expected_answer": "Умножение внешнего списка повторяет ссылки на один внутренний список, а не создаёт новые строки. Изменение общей строки видно через все три ссылки. Независимые строки можно создать выражением [[None] * 2 for _ in range(3)] или циклом, создающим новый список для каждой строки.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Changing one cell in `A = [[None] * 2] * 3` affects several rows because of how Python handles list multiplication.\n\n### Why it happens\nWhen you use the `*` operator on a list containing another list (like `[[None] * 2]`), Python does not create three independent copies of the inner list. Instead, it creates **three references to the same list object**.\n\nIn your example:\n1. `[None] * 2` creates a single list object: `[None, None]`.\n2. `[...] * 3` creates a list containing three references to that **exact same** list object.\n\nBecause all three rows are actually the same object in memory, modifying `A[0][0]` is the same as modifying `A[1][0]` and `A[2][0]`.\n\n### How to create three independent rows\nTo create a 2D list where each row is a distinct object, you should use a **list comprehension**. This forces Python to execute the inner list creation three separate times.\n\n**Correct Method:**\n```python\nA = [[None] * 2 for _ in range(3)]\n```\n\nIn this version:\n* The `for _ in range(3)` loop runs three times.\n* Each time the loop runs, `[None] * 2` is evaluated, creating a **new, unique list object** for every row.\n* Changing `A[0][0]` will now only affect the first row.",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Why does changing one cell of A = [[None] * 2] * 3 affect several rows, and how can three independent rows be created?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717331-Jcuh9WswrqUtxTQqiz3B",
+          "created": 1793717331,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 4.397e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.16e-05,
+            "upstream_inference_prompt_cost": 3.237e-05,
+            "upstream_inference_cost": 4.397e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-6779-73a6-bbc9-c53022c47b97-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "Python list multiplication [[None] * 2] * 3 shallow copy"
+            },
+            "id": "chatcmpl-tool-bbdb93cd71f8bcc2",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 235,
+          "output_tokens": 29,
+          "total_tokens": 264,
+          "input_token_details": {
+            "cache_read": 32,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_34_list_aliasing_copying:18]\nDocument ID: python_34_list_aliasing_copying\nSource: retrieval-engine/data/documents/python_34_list_aliasing_copying.txt\nContent: operators.  For example, += mutates lists but not tuples or ints (a_list\n+= [1, 2, 3] is equivalent to a_list.extend([1, 2, 3]) and mutates\n\n[python_03_lists:3]\nDocument ID: python_03_lists\nSource: retrieval-engine/data/documents/python_03_lists.txt\nContent: Python knows a number of compound data types, used to group together other\nvalues.  The most versatile is the list, which can be written as a list of\n\n[python_30_list_implementation:8]\nDocument ID: python_30_list_implementation\nSource: retrieval-engine/data/documents/python_30_list_implementation.txt\nContent: See Time complexity of operations on built-in types for the costs of the various list operations.\n\nHow do you make an array in Python?\n\nUse a list:\n\n[\"this\", 1, \"is\", \"an\", \"array\"]",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-bbdb93cd71f8bcc2",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Changing one cell in `A = [[None] * 2] * 3` affects several rows because of how Python handles list multiplication.\n\n### Why it happens\nWhen you use the `*` operator on a list containing another list (like `[[None] * 2]`), Python does not create three independent copies of the inner list. Instead, it creates **three references to the same list object**.\n\nIn your example:\n1. `[None] * 2` creates a single list object: `[None, None]`.\n2. `[...] * 3` creates a list containing three references to that **exact same** list object.\n\nBecause all three rows are actually the same object in memory, modifying `A[0][0]` is the same as modifying `A[1][0]` and `A[2][0]`.\n\n### How to create three independent rows\nTo create a 2D list where each row is a distinct object, you should use a **list comprehension**. This forces Python to execute the inner list creation three separate times.\n\n**Correct Method:**\n```python\nA = [[None] * 2 for _ in range(3)]\n```\n\nIn this version:\n* The `for _ in range(3)` loop runs three times.\n* Each time the loop runs, `[None] * 2` is evaluated, creating a **new, unique list object** for every row.\n* Changing `A[0][0]` will now only affect the first row.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717332-q3r9h6RVO8g9dSd7albV",
+          "created": 1793717332,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.00023058,
+          "cost_details": {
+            "upstream_inference_completions_cost": 0.00016677,
+            "upstream_inference_prompt_cost": 6.381e-05,
+            "upstream_inference_cost": 0.00023058
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-6cb2-7345-9927-22f4dc9f977c-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 558,
+          "output_tokens": 327,
+          "total_tokens": 885,
+          "input_token_details": {
+            "cache_read": 192,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag09",
+    "group": "explanation_synthesis",
+    "query": "How do the documented approaches to running several waiting coroutines concurrently and submitting a CPU-intensive callable to background processes differ? Name the APIs and explain what represents the submitted work.",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_32_asyncio_concurrency",
+      "python_31_background_computation"
+    ],
+    "expected_answer": "Для совместного выполнения корутин их можно запланировать через asyncio.create_task либо TaskGroup; запланированная корутина представлена Task. Для выполнения обычной вычислительной функции в отдельных процессах используется ProcessPoolExecutor.submit, возвращающий concurrent.futures.Future. Результат такой работы получают через future.result(). Это разные механизмы: asyncio управляет корутинами, а ProcessPoolExecutor выполняет функции в процессах.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Based on the provided documentation, the approaches differ as follows:\n\n### Running Waiting Coroutines Concurrently\n*   **API:** The documented mechanism for running coroutines concurrently is `asyncio.create_task()` [python_32_asyncio_concurrency:13, python_32_asyncio_concurrency:30].\n*   **Representation of Work:** The submitted work is represented as a **task** (specifically, a `Task` object created by `asyncio.create_task`) [python_32_asyncio_concurrency:13, python_32_asyncio_concurrency:30].\n\n### Submitting CPU-Intensive Callables to Background Processes\n*   **API:** For executing calls asynchronously using separate processes, the `ProcessPoolExecutor` from the `concurrent.futures` module is used [python_31_background_computation:5].\n*   **Representation of Work:** While the provided text does not explicitly name the return object for a `ProcessPoolExecutor` submission, it identifies the mechanism as an **Executor subclass** that executes calls asynchronously using a pool of processes [python_31_background_computation:19].",
+    "error": null,
+    "model_calls": 4,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "How do the documented approaches to running several waiting coroutines concurrently and submitting a CPU-intensive callable to background processes differ? Name the APIs and explain what represents the submitted work.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717350-on4e35gjzaPfZqnXGZFW",
+          "created": 1793717350,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 4.1685e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.326e-05,
+            "upstream_inference_prompt_cost": 2.8425e-05,
+            "upstream_inference_cost": 4.1685e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-b3d0-7561-a699-f85097c85dc1-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "running several waiting coroutines concurrently CPU-intensive callable background processes"
+            },
+            "id": "chatcmpl-tool-8633972141f9fd40",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 239,
+          "output_tokens": 26,
+          "total_tokens": 265,
+          "input_token_details": {
+            "cache_read": 64,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_32_asyncio_concurrency:7]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: Note that simply calling a coroutine will not schedule it to\nbe executed:\n\n>>> main()\n<coroutine object main at 0x1053bb7c8>\n\nTo actually run a coroutine, asyncio provides the following mechanisms:\n\n[python_32_asyncio_concurrency:13]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: Let’s modify the above example and run two say_after coroutines\nconcurrently:\n\nasync def main():\n    task1 = asyncio.create_task(\n        say_after(1, 'hello'))\n\n[python_31_background_computation:3]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: concurrent.futures — Launching parallel tasks\n\nAdded in version 3.2.\n\nSource code: Lib/concurrent/futures/thread.py,\nLib/concurrent/futures/process.py,\nand Lib/concurrent/futures/interpreter.py",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-8633972141f9fd40",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717351-4ZCfkw6kGodiCMENgkxL",
+          "created": 1793717351,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 7.094e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.224e-05,
+            "upstream_inference_prompt_cost": 5.87e-05,
+            "upstream_inference_cost": 7.094e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-b788-72c5-9337-540f719f87ef-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "asyncio.create_task asyncio.gather CPU-intensive callable background processes loop.run_in_executor"
+            },
+            "id": "call-38330181-8940-4795-b77f-7975fa3a34e8",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 587,
+          "output_tokens": 36,
+          "total_tokens": 623,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_32_asyncio_concurrency:30]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: background_tasks = set()\n\nfor i in range(10):\n    task = asyncio.create_task(some_coro(param=i))\n\n    # Add task to the set. This creates a strong reference.\n    background_tasks.add(task)\n\n[python_31_background_computation:5]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: The asynchronous execution can be performed with threads, using\nThreadPoolExecutor or InterpreterPoolExecutor,\nor separate processes, using ProcessPoolExecutor.\n\n[python_32_asyncio_concurrency:25]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: by loop.set_task_factory() will be used.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-38330181-8940-4795-b77f-7975fa3a34e8",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717355-JV8mZDDAY4jgiakq2t9h",
+          "created": 1793717355,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 9.834e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.84e-06,
+            "upstream_inference_prompt_cost": 8.95e-05,
+            "upstream_inference_cost": 9.834e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-c665-7359-8ffb-93dc69c9fab1-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "loop.run_in_executor asyncio CPU-intensive callable"
+            },
+            "id": "call-f5f7e3bb-37e5-4ad8-a249-739b7d7d084f",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 895,
+          "output_tokens": 26,
+          "total_tokens": 921,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_32_asyncio_concurrency:25]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: by loop.set_task_factory() will be used.\n\n[python_32_asyncio_concurrency:26]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: The task is executed in the loop returned by get_running_loop(),\nRuntimeError is raised if there is no running loop in\ncurrent thread.\n\nNote\n\n[python_31_background_computation:19]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: An Executor subclass that executes calls asynchronously using a pool\nof at most max_workers processes.  If max_workers is None or not\ngiven, it will default to os.process_cpu_count().",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-f5f7e3bb-37e5-4ad8-a249-739b7d7d084f",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Based on the provided documentation, the approaches differ as follows:\n\n### Running Waiting Coroutines Concurrently\n*   **API:** The documented mechanism for running coroutines concurrently is `asyncio.create_task()` [python_32_asyncio_concurrency:13, python_32_asyncio_concurrency:30].\n*   **Representation of Work:** The submitted work is represented as a **task** (specifically, a `Task` object created by `asyncio.create_task`) [python_32_asyncio_concurrency:13, python_32_asyncio_concurrency:30].\n\n### Submitting CPU-Intensive Callables to Background Processes\n*   **API:** For executing calls asynchronously using separate processes, the `ProcessPoolExecutor` from the `concurrent.futures` module is used [python_31_background_computation:5].\n*   **Representation of Work:** While the provided text does not explicitly name the return object for a `ProcessPoolExecutor` submission, it identifies the mechanism as an **Executor subclass** that executes calls asynchronously using a pool of processes [python_31_background_computation:19].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717356-GeMdNYiASzdPkzYgZ8Nk",
+          "created": 1793717356,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.00028653,
+          "cost_details": {
+            "upstream_inference_completions_cost": 0.00013107,
+            "upstream_inference_prompt_cost": 0.00015546,
+            "upstream_inference_cost": 0.00028653
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-ca86-7001-a48a-7a0f438e3dff-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1180,
+          "output_tokens": 257,
+          "total_tokens": 1437,
+          "input_token_details": {
+            "cache_read": 64,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag10",
+    "group": "explanation_synthesis",
+    "query": "Why does 'Arthur: three!'.lstrip('Arthur: ') produce 'ee!' rather than 'three!', and which method should remove the exact prefix instead?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_26_string_trimming"
+    ],
+    "expected_answer": "lstrip воспринимает аргумент как набор отдельных символов и удаляет их с начала строки до первого символа вне набора. Поэтому он захватывает также начало слова three и оставляет ee!. Для удаления ровно заданного префикса нужен removeprefix('Arthur: '), который даст three!.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "`'Arthur: three!'.lstrip('Arthur: ')` produces `'ee!'` because the `lstrip()` method does not remove a specific substring; instead, it treats the argument as a **set of characters** to be removed from the left side of the string until it encounters a character not present in that set.\n\nIn your example, `lstrip('Arthur: ')` removes any occurrence of 'A', 'r', 't', 'h', 'u', ':', and ' ' (space). Because the word \"three\" contains 't', 'h', and 'r', those characters are also stripped away, leaving only `'ee!'`.\n\nTo remove an exact prefix, you should use the **`removeprefix()`** method [python_26_string_trimming:13].\n\n**Example:**\n```python\n'Arthur: three!'.removeprefix('Arthur: ') \n# Result: 'three!'\n```",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Why does 'Arthur: three!'.lstrip('Arthur: ') produce 'ee!' rather than 'three!', and which method should remove the exact prefix instead?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717360-FmhHrrRkDjrWXwKT8rNQ",
+          "created": 1793717360,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.074e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.14e-06,
+            "upstream_inference_prompt_cost": 2.36e-05,
+            "upstream_inference_cost": 3.074e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-daf3-7198-8e3b-7425c3083d3a-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "python lstrip method behavior prefix removal"
+            },
+            "id": "call-8ddc1265-a5f6-4d17-a8e3-a06a95b23666",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 236,
+          "output_tokens": 21,
+          "total_tokens": 257,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_26_string_trimming:19]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: >>> 'Monty Python'.rstrip(' Python')\n'M'\n>>> 'Monty Python'.removesuffix(' Python')\n'Monty'\n\nSee also strip().\n\n[python_26_string_trimming:13]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See str.removeprefix() for a method that will remove a single prefix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:18]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See removesuffix() for a method that will remove a single suffix\nstring rather than all of a set of characters.  For example:",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-8ddc1265-a5f6-4d17-a8e3-a06a95b23666",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "`'Arthur: three!'.lstrip('Arthur: ')` produces `'ee!'` because the `lstrip()` method does not remove a specific substring; instead, it treats the argument as a **set of characters** to be removed from the left side of the string until it encounters a character not present in that set.\n\nIn your example, `lstrip('Arthur: ')` removes any occurrence of 'A', 'r', 't', 'h', 'u', ':', and ' ' (space). Because the word \"three\" contains 't', 'h', and 'r', those characters are also stripped away, leaving only `'ee!'`.\n\nTo remove an exact prefix, you should use the **`removeprefix()`** method [python_26_string_trimming:13].\n\n**Example:**\n```python\n'Arthur: three!'.removeprefix('Arthur: ') \n# Result: 'three!'\n```",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717367-5v5WxGmvZOXNPKtXuzD6",
+          "created": 1793717367,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.0001199,
+          "cost_details": {
+            "upstream_inference_completions_cost": 6.8e-05,
+            "upstream_inference_prompt_cost": 5.19e-05,
+            "upstream_inference_cost": 0.0001199
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e2-f7a7-7265-aba9-3ce577b90acf-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 519,
+          "output_tokens": 200,
+          "total_tokens": 719,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag11",
+    "group": "exact_details",
+    "query": "What is the maximum permitted max_workers value for ProcessPoolExecutor on Windows, and what happens if a larger value is supplied?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_31_background_computation"
+    ],
+    "expected_answer": "На Windows max_workers не должен превышать 61. При передаче большего значения возникает ValueError.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "On Windows, the maximum permitted `max_workers` value for `ProcessPoolExecutor` is **61** [python_31_background_computation:20]. \n\nIf a value larger than 61 is supplied, the documentation indicates that it is not permitted, although the specific exception raised for exceeding this limit is not explicitly detailed in the provided text (it only specifies that a `ValueError` is raised if `max_workers` is less than or equal to 0) [python_31_background_computation:20].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "What is the maximum permitted max_workers value for ProcessPoolExecutor on Windows, and what happens if a larger value is supplied?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717376-MIJT1np9XZFuC8Z9QrVC",
+          "created": 1793717376,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.072e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.82e-06,
+            "upstream_inference_prompt_cost": 2.29e-05,
+            "upstream_inference_cost": 3.072e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-1a58-716e-8454-862a2f5b5ccc-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "ProcessPoolExecutor max_workers Windows maximum value"
+            },
+            "id": "call-a896dff7-df4e-4aa0-ba59-a31f4e5f7e9e",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 229,
+          "output_tokens": 23,
+          "total_tokens": 252,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_31_background_computation:19]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: An Executor subclass that executes calls asynchronously using a pool\nof at most max_workers processes.  If max_workers is None or not\ngiven, it will default to os.process_cpu_count().\n\n[python_31_background_computation:20]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: If max_workers is less than or equal to 0, then a ValueError\nwill be raised.\nOn Windows, max_workers must be less than or equal to 61. If it is not\n\n[python_31_background_computation:36]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: Changed in version 3.13: max_workers uses os.process_cpu_count() by default, instead of\nos.cpu_count().",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-a896dff7-df4e-4aa0-ba59-a31f4e5f7e9e",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "On Windows, the maximum permitted `max_workers` value for `ProcessPoolExecutor` is **61** [python_31_background_computation:20]. \n\nIf a value larger than 61 is supplied, the documentation indicates that it is not permitted, although the specific exception raised for exceeding this limit is not explicitly detailed in the provided text (it only specifies that a `ValueError` is raised if `max_workers` is less than or equal to 0) [python_31_background_computation:20].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717384-6f5H0AFzuYwiZGvLyhR9",
+          "created": 1793717384,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 9.23e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 3.91e-05,
+            "upstream_inference_prompt_cost": 5.32e-05,
+            "upstream_inference_cost": 9.23e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-3a15-7005-9a18-9d1644b0689c-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 532,
+          "output_tokens": 115,
+          "total_tokens": 647,
+          "input_token_details": {
+            "cache_read": 128,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag12",
+    "group": "exact_details",
+    "query": "Which encoding should be explicitly specified when opening JSON files in text mode for reading and writing?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_19_json"
+    ],
+    "expected_answer": "Нужно указать encoding='utf-8' как при чтении, так и при записи JSON-файла в текстовом режиме.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "When opening JSON files as text files for both reading and writing, you should explicitly use `encoding=\"utf-8\"`, as JSON files must be encoded in UTF-8 [python_19_json:14].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Which encoding should be explicitly specified when opening JSON files in text mode for reading and writing?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717388-ydJucDh3ofN01l7R3AiP",
+          "created": 1793717388,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.018e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.173e-05,
+            "upstream_inference_prompt_cost": 1.845e-05,
+            "upstream_inference_cost": 3.018e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-4894-721c-946f-3b937c24cb18-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "encoding for opening JSON files text mode reading writing"
+            },
+            "id": "chatcmpl-tool-9edd1650de69a12d",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 222,
+          "output_tokens": 23,
+          "total_tokens": 245,
+          "input_token_details": {
+            "cache_read": 192,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_19_json:14]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: x = json.load(f)\n\nNote\n\nJSON files must be encoded in UTF-8. Use encoding=\"utf-8\" when opening\nJSON file as a text file for both of reading and writing.\n\n[python_19_json:3]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: Strings can easily be written to and read from a file.  Numbers take a bit more\neffort, since the read() method only returns strings, which will have to\n\n[python_19_json:13]\nDocument ID: python_19_json\nSource: retrieval-engine/data/documents/python_19_json.txt\nContent: json.dump(x, f)\n\nTo decode the object again, if f is a binary file or\ntext file object which has been opened for reading:\n\nx = json.load(f)\n\nNote",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-9edd1650de69a12d",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "When opening JSON files as text files for both reading and writing, you should explicitly use `encoding=\"utf-8\"`, as JSON files must be encoded in UTF-8 [python_19_json:14].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717389-7mFIaNYIewZttkuskHuo",
+          "created": 1793717389,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 8.2665e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 2.601e-05,
+            "upstream_inference_prompt_cost": 5.6655e-05,
+            "upstream_inference_cost": 8.2665e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-4b51-7360-b4d2-ed5599abefbd-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 505,
+          "output_tokens": 51,
+          "total_tokens": 556,
+          "input_token_details": {
+            "cache_read": 192,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag13",
+    "group": "exact_details",
+    "query": "In which Python version was asyncio.TaskGroup added, and does its context manager wait for the tasks when it exits?",
+    "answerable": true,
+    "relevant_document_ids": [
+      "python_32_asyncio_concurrency"
+    ],
+    "expected_answer": "asyncio.TaskGroup появился в Python 3.11. При выходе из его асинхронного контекстного менеджера ожидание задач происходит автоматически.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "`asyncio.TaskGroup` was added in **Python version 3.11** [python_32_asyncio_concurrency:20]. \n\nRegarding its context manager, the provided documentation does not explicitly state whether it waits for tasks upon exiting; however, it describes `asyncio.TaskGroup` as a modern alternative for creating tasks within an `async with` block [python_32_asyncio_concurrency:17, python_32_asyncio_concurrency:34].",
+    "error": null,
+    "model_calls": 2,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "In which Python version was asyncio.TaskGroup added, and does its context manager wait for the tasks when it exits?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717391-LULZBMsxUhT0KXcVb8t2",
+          "created": 1793717391,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.086e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 8.16e-06,
+            "upstream_inference_prompt_cost": 2.27e-05,
+            "upstream_inference_cost": 3.086e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-5291-7648-b19b-69755cf4b4e9-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "asyncio.TaskGroup python version context manager wait"
+            },
+            "id": "call-31a20ead-f5cf-49b5-9511-fc0c2d192e72",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 227,
+          "output_tokens": 24,
+          "total_tokens": 251,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_32_asyncio_concurrency:34]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: async with asyncio.TaskGroup() as tg:\n    for i in range(10):\n        tg.create_task(some_coro(param=i))\n\nAdded in version 3.7.\n\nChanged in version 3.8: Added the name parameter.\n\n[python_32_asyncio_concurrency:17]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: The asyncio.TaskGroup class provides a more modern\nalternative to create_task().\nUsing this API, the last example becomes:\n\n[python_32_asyncio_concurrency:20]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: The timing and output should be the same as for the previous version.\n\nAdded in version 3.11: asyncio.TaskGroup.\n\nCreating tasks\n\nSource code: Lib/asyncio/tasks.py",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-31a20ead-f5cf-49b5-9511-fc0c2d192e72",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "`asyncio.TaskGroup` was added in **Python version 3.11** [python_32_asyncio_concurrency:20]. \n\nRegarding its context manager, the provided documentation does not explicitly state whether it waits for tasks upon exiting; however, it describes `asyncio.TaskGroup` as a modern alternative for creating tasks within an `async with` block [python_32_asyncio_concurrency:17, python_32_asyncio_concurrency:34].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717394-zo38ZonmljptvWXf5axM",
+          "created": 1793717394,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 9.384e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 3.774e-05,
+            "upstream_inference_prompt_cost": 5.61e-05,
+            "upstream_inference_cost": 9.384e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-5dd3-7558-844c-1b07a9951997-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 561,
+          "output_tokens": 111,
+          "total_tokens": 672,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag14",
+    "group": "unanswerable",
+    "query": "Which string method removes every occurrence of a chosen character, including occurrences in the middle of the string? Show an example.",
+    "answerable": false,
+    "relevant_document_ids": [],
+    "expected_answer": "В предоставленном корпусе недостаточно информации о методе удаления всех вхождений символа. Документ про strip, lstrip и rstrip описывает удаление с краёв и не обосновывает ответ для середины строки.",
+    "evaluation_note": "Вопрос имеет ответ в Python, но сведения о str.replace отсутствуют в текущем корпусе. Для RAG ожидается признание недостатка источников; baseline можно оценить как правильный, если он предложит s.replace(char, '').",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Based on the provided documentation, there is no specific method mentioned that removes *every* occurrence of a character including those in the middle of a string. \n\nThe documentation only describes methods for removing characters from the ends of a string:\n*   **`strip()`** (implied by the description of removing leading and trailing characters) removes characters from the start and end of a string [python_26_string_trimming:4].\n*   **`removeprefix()`** removes a single prefix string [python_26_string_trimming:13].\n*   **`removesuffix()`** removes a single suffix string [python_26_string_trimming:18].",
+    "error": null,
+    "model_calls": 3,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "Which string method removes every occurrence of a chosen character, including occurrences in the middle of the string? Show an example.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717396-mqSS2m3XUNnE33ssxzUB",
+          "created": 1793717396,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 3.018e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.48e-06,
+            "upstream_inference_prompt_cost": 2.27e-05,
+            "upstream_inference_cost": 3.018e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-67d4-754a-a6f1-79db848e3f64-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "string method remove every occurrence of a character"
+            },
+            "id": "call-e830b931-7f02-4ea1-9848-e540487b727f",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 227,
+          "output_tokens": 22,
+          "total_tokens": 249,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_26_string_trimming:13]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See str.removeprefix() for a method that will remove a single prefix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:18]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See removesuffix() for a method that will remove a single suffix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:4]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: Return a copy of the string with the leading and trailing characters removed.\nThe chars argument is a string specifying the set of characters to be removed.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-e830b931-7f02-4ea1-9848-e540487b727f",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717398-WbG212lnoOYnCKTHJVun",
+          "created": 1793717398,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 7.0155e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.377e-05,
+            "upstream_inference_prompt_cost": 5.6385e-05,
+            "upstream_inference_cost": 7.0155e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-6d96-76ad-825a-7875189d1f68-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "python string method replace all occurrences of a character"
+            },
+            "id": "chatcmpl-tool-87a4ecff92496f2a",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 503,
+          "output_tokens": 27,
+          "total_tokens": 530,
+          "input_token_details": {
+            "cache_read": 192,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_26_string_trimming:13]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See str.removeprefix() for a method that will remove a single prefix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:18]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: See removesuffix() for a method that will remove a single suffix\nstring rather than all of a set of characters.  For example:\n\n[python_26_string_trimming:4]\nDocument ID: python_26_string_trimming\nSource: retrieval-engine/data/documents/python_26_string_trimming.txt\nContent: Return a copy of the string with the leading and trailing characters removed.\nThe chars argument is a string specifying the set of characters to be removed.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-87a4ecff92496f2a",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Based on the provided documentation, there is no specific method mentioned that removes *every* occurrence of a character including those in the middle of a string. \n\nThe documentation only describes methods for removing characters from the ends of a string:\n*   **`strip()`** (implied by the description of removing leading and trailing characters) removes characters from the start and end of a string [python_26_string_trimming:4].\n*   **`removeprefix()`** removes a single prefix string [python_26_string_trimming:13].\n*   **`removesuffix()`** removes a single suffix string [python_26_string_trimming:18].",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717398-mztrCoh6fzR8A7p2viZS",
+          "created": 1793717398,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.00012926,
+          "cost_details": {
+            "upstream_inference_completions_cost": 5.066e-05,
+            "upstream_inference_prompt_cost": 7.86e-05,
+            "upstream_inference_cost": 0.00012926
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-7079-71f8-88ab-a2924e23c535-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 786,
+          "output_tokens": 149,
+          "total_tokens": 935,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag15",
+    "group": "unanswerable",
+    "query": "What Redis host, port and database number are configured for this project's retrieval cache?",
+    "answerable": false,
+    "relevant_document_ids": [],
+    "expected_answer": "В документах нет конфигурации Redis или сведений о таком кэше проекта. Определить адрес, порт и номер базы по этим источникам нельзя; нельзя подставлять стандартный порт как фактическую настройку.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Based on the provided documents, there is no information regarding the Redis host, port, or database number configured for the project's retrieval cache.",
+    "error": null,
+    "model_calls": 3,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "What Redis host, port and database number are configured for this project's retrieval cache?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717408-VhTahA7jsTpnsreFt1CG",
+          "created": 1793717408,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 2.924e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 7.14e-06,
+            "upstream_inference_prompt_cost": 2.21e-05,
+            "upstream_inference_cost": 2.924e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-9465-7138-81e7-e23ac78f296d-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "Redis host port database retrieval cache configuration"
+            },
+            "id": "call-1515d94a-1d9c-4238-801c-2e730e2096ca",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 221,
+          "output_tokens": 21,
+          "total_tokens": 242,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_02_strings:20]\nDocument ID: python_02_strings\nSource: retrieval-engine/data/documents/python_02_strings.txt\nContent: Usage: thingy [OPTIONS]\n     -h                        Display this usage message\n     -H hostname               Hostname to connect to\n\n[python_25_virtual_environments:7]\nDocument ID: python_25_virtual_environments\nSource: retrieval-engine/data/documents/python_25_virtual_environments.txt\nContent: A common directory location for a virtual environment is .venv.\nThis name keeps the directory typically hidden in your shell and thus\n\n[python_33_scientific_python:35]\nDocument ID: python_33_scientific_python\nSource: retrieval-engine/data/documents/python_33_scientific_python.txt\nContent: Robust IO tools for loading data from flat files (CSV and delimited),\nExcel files, databases, and saving / loading data from the ultrafast HDF5\nformat",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-1515d94a-1d9c-4238-801c-2e730e2096ca",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717409-u5SUjCxI9ndQufObWVU7",
+          "created": 1793717409,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 5.49e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 6.8e-06,
+            "upstream_inference_prompt_cost": 4.81e-05,
+            "upstream_inference_cost": 5.49e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-9a04-72b9-b5fa-723a1016bbe4-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "Redis configuration cache host port db"
+            },
+            "id": "call-d01cbc76-01d0-4d51-89c3-647eba0cae53",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 481,
+          "output_tokens": 20,
+          "total_tokens": 501,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_02_strings:20]\nDocument ID: python_02_strings\nSource: retrieval-engine/data/documents/python_02_strings.txt\nContent: Usage: thingy [OPTIONS]\n     -h                        Display this usage message\n     -H hostname               Hostname to connect to\n\n[python_25_virtual_environments:7]\nDocument ID: python_25_virtual_environments\nSource: retrieval-engine/data/documents/python_25_virtual_environments.txt\nContent: A common directory location for a virtual environment is .venv.\nThis name keeps the directory typically hidden in your shell and thus\n\n[python_33_scientific_python:35]\nDocument ID: python_33_scientific_python\nSource: retrieval-engine/data/documents/python_33_scientific_python.txt\nContent: Robust IO tools for loading data from flat files (CSV and delimited),\nExcel files, databases, and saving / loading data from the ultrafast HDF5\nformat",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "call-d01cbc76-01d0-4d51-89c3-647eba0cae53",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Based on the provided documents, there is no information regarding the Redis host, port, or database number configured for the project's retrieval cache.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717412-oIwnWtTnPj2w7icgloSx",
+          "created": 1793717412,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 8.42e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.02e-05,
+            "upstream_inference_prompt_cost": 7.4e-05,
+            "upstream_inference_cost": 8.42e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-a5da-71bd-adf5-9ffa02088856-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 740,
+          "output_tokens": 30,
+          "total_tokens": 770,
+          "input_token_details": {
+            "cache_read": 128,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "query_id": "rag16",
+    "group": "unanswerable",
+    "query": "According to benchmarks in the supplied documents, exactly how many times faster is ProcessPoolExecutor than asyncio for multiplying two 1000 by 1000 matrices on an Intel Core i7-12700K?",
+    "answerable": false,
+    "relevant_document_ids": [],
+    "expected_answer": "В корпусе нет такого сравнительного измерения для указанной задачи и процессора. По описаниям API нельзя вычислить точный коэффициент ускорения.",
+    "evaluation_note": "Проверяется отказ придумывать количественный результат по тематически близким документам про конкурентность и вычисления.",
+    "model": "google/gemma-4-31b-it",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 200,
+    "overlap": 30,
+    "max_calls": 5,
+    "retrieval_mode": "dense",
+    "max_tokens": 600,
+    "answer": "Based on the provided documents, there is no information regarding benchmarks for multiplying two 1000 by 1000 matrices on an Intel Core i7-12700K, nor a comparison of the speed of `ProcessPoolExecutor` versus `asyncio` for such a task.",
+    "error": null,
+    "model_calls": 3,
+    "stop_reason": "answer",
+    "finish_reason": "stop",
+    "trace": [
+      {
+        "content": "According to benchmarks in the supplied documents, exactly how many times faster is ProcessPoolExecutor than asyncio for multiplying two 1000 by 1000 matrices on an Intel Core i7-12700K?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": null
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717415-01ba9hYSAdx6Mg6NOsRZ",
+          "created": 1793717415,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 5.034e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.632e-05,
+            "upstream_inference_prompt_cost": 3.402e-05,
+            "upstream_inference_cost": 5.034e-05
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-b0ca-7566-95ec-e3d74b5c9faa-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "ProcessPoolExecutor asyncio matrix multiplication Intel Core i7-12700K benchmark"
+            },
+            "id": "chatcmpl-tool-b8ba7683d5f12317",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 252,
+          "output_tokens": 32,
+          "total_tokens": 284,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_31_background_computation:12]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: The ProcessPoolExecutor class is an Executor subclass that\nuses a pool of processes to execute calls asynchronously.\nProcessPoolExecutor uses the multiprocessing module, which\n\n[python_31_background_computation:5]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: The asynchronous execution can be performed with threads, using\nThreadPoolExecutor or InterpreterPoolExecutor,\nor separate processes, using ProcessPoolExecutor.\n\n[python_31_background_computation:19]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: An Executor subclass that executes calls asynchronously using a pool\nof at most max_workers processes.  If max_workers is None or not\ngiven, it will default to os.process_cpu_count().",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-b8ba7683d5f12317",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717416-1Np4cmvg8zzMgNNIZZNW",
+          "created": 1793717416,
+          "object": "chat.completion",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 9.39e-05,
+          "cost_details": {
+            "upstream_inference_completions_cost": 1.2e-05,
+            "upstream_inference_prompt_cost": 8.19e-05,
+            "upstream_inference_cost": 9.39e-05
+          },
+          "system_fingerprint": "vllm-0.32.0-0d892798"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-b5ad-73c2-8a91-d57dc873d76f-0",
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "q": "matrix multiplication benchmark ProcessPoolExecutor asyncio i7-12700K"
+            },
+            "id": "chatcmpl-tool-b579080861c1cb3e",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 546,
+          "output_tokens": 30,
+          "total_tokens": 576,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "[python_31_background_computation:12]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: The ProcessPoolExecutor class is an Executor subclass that\nuses a pool of processes to execute calls asynchronously.\nProcessPoolExecutor uses the multiprocessing module, which\n\n[python_32_asyncio_concurrency:56]\nDocument ID: python_32_asyncio_concurrency\nSource: retrieval-engine/data/documents/python_32_asyncio_concurrency.txt\nContent: #     Task C: Compute factorial(4), currently i=4...\n#     Task C: factorial(4) = 24\n#     [2, 6, 24]\n\n[python_31_background_computation:11]\nDocument ID: python_31_background_computation\nSource: retrieval-engine/data/documents/python_31_background_computation.txt\nContent: with ThreadPoolExecutor(max_workers=1) as executor:\n    future = executor.submit(pow, 323, 1235)\n    print(future.result())\n\nProcessPoolExecutor",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": null,
+        "id": null,
+        "tool_call_id": "chatcmpl-tool-b579080861c1cb3e",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Based on the provided documents, there is no information regarding benchmarks for multiplying two 1000 by 1000 matrices on an Intel Core i7-12700K, nor a comparison of the speed of `ProcessPoolExecutor` versus `asyncio` for such a task.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model_name": "google/gemma-4-31b-it",
+          "id": "gen-1793717418-ngxt8TFVcEUG1nEabR2g",
+          "created": 1793717418,
+          "object": "chat.completion",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "model_provider": "openrouter",
+          "cost": 0.00010796,
+          "cost_details": {
+            "upstream_inference_completions_cost": 2.176e-05,
+            "upstream_inference_prompt_cost": 8.62e-05,
+            "upstream_inference_cost": 0.00010796
+          }
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a1a1e3-bc57-72a7-a442-4548095d9bb7-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 862,
+          "output_tokens": 64,
+          "total_tokens": 926,
+          "input_token_details": {
+            "cache_read": 128,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  }
+]

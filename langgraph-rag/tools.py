@@ -1,9 +1,11 @@
 from langchain_core.documents import Document
-from langchain_core.vectorstores import VectorStoreRetriever
+from lang_retriever import HybridRetriever, RetrievalMode
 
 class Tools:
-    def __init__(self, retriever: VectorStoreRetriever, documents: list[Document]):
+    def __init__(self, retriever: HybridRetriever, documents: list[Document],
+                 mode: str = "dense"):
         self.retriever = retriever
+        self.mode = RetrievalMode(mode)
         self.docs = {
             doc.metadata["document_id"]: doc
             for doc in documents
@@ -12,7 +14,12 @@ class Tools:
     def search_docs(self, q: str, top_k: int = 3) -> str:
         """Search for relevant chunks among all avaliable documents."""
         
-        chunks = self.retriever.vectorstore.similarity_search(q, k=top_k)
+        if self.mode == RetrievalMode.DENSE:
+            chunks = self.retriever.dense_top_k(q, k=top_k)
+        elif self.mode == RetrievalMode.BM25:
+            chunks = self.retriever.bm25_top_k(q, k=top_k)
+        else:
+            chunks = self.retriever.hybrid_top_k(q, k=top_k)
         
         res = []
         for chunk in chunks:

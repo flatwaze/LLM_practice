@@ -1,3 +1,4 @@
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,11 +17,12 @@ REPO_DIR = PROJECT_DIR.parent
 CHUNK_SIZE = 200
 OVERLAP = 30
 MAX_CALLS = 5
+MAX_TOKENS = 600
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 LLM_MODEL = "google/gemma-4-31b-it"
 
 
-def main():
+def main(mode: str = "hybrid"):
     # Reading the same corpus as the original project.
     docs_dir = REPO_DIR / "retrieval-engine" / "data" / "documents"
     documents = []
@@ -44,7 +46,7 @@ def main():
     model = ChatOpenRouter(
         model=LLM_MODEL,
         temperature=0,
-        max_tokens=1000,
+        max_tokens=MAX_TOKENS,
         timeout=60_000,
         max_retries=0,
     )
@@ -55,12 +57,12 @@ def main():
         chunk_size=CHUNK_SIZE,
         overlap=OVERLAP,
     )
-    tools = Tools(retriever, documents)
+    tools = Tools(retriever, documents, mode=mode)
     agent = SimpleAgent(model, tools, max_calls=MAX_CALLS)
 
     # A separate output file for each run; old results stay intact.
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
-    results_path = PROJECT_DIR / "experiments" / f"agent_evaluation_{run_id}.json"
+    results_path = PROJECT_DIR / "experiments" / f"agent_evaluation_{mode}_{run_id}.json"
     results_path.parent.mkdir(parents=True, exist_ok=True)
     results = []
     print(f"Results: {results_path}")
@@ -74,16 +76,20 @@ def main():
             "chunk_size": CHUNK_SIZE,
             "overlap": OVERLAP,
             "max_calls": MAX_CALLS,
+            "retrieval_mode": mode,
+            "max_tokens": MAX_TOKENS,
             "answer": None,
             "error": None,
             "model_calls": None,
             "stop_reason": None,
+            "finish_reason": None,
             "trace": [],
         }
 
         try:
             state = agent.run(question["query"])
             last_message = state["messages"][-1]
+            result["finish_reason"] = last_message.response_metadata.get("finish_reason")
 
             result["model_calls"] = state["model_calls"]
             result["trace"] = [
@@ -116,4 +122,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="hybrid")
+    args = parser.parse_args()
+    main(mode=args.mode)
