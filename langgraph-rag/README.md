@@ -1,6 +1,7 @@
 # LangGraph RAG Agent
 
-Built with help from an LLM assistant, including implementation, debugging, and this README.
+A capable LLM assistant helped draft this README and create learning examples.
+I reviewed and edited both the README and the examples.
 
 A LangChain/LangGraph version of the agent in [retrieval-engine](../retrieval-engine).
 It reads the same corpus without copying it. Gemma (`google/gemma-4-31b-it`)

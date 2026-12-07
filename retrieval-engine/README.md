@@ -1,6 +1,7 @@
 # Minimal RAG & Agent
 
-README generated with LLM assistance.
+A capable LLM assistant helped draft this README and create learning examples.
+I reviewed and edited both the README and the examples.
 
 A learning project built in plain Python: retrieve passages from documentation,
 use them to answer a question with citations. No LangChain, vector database
